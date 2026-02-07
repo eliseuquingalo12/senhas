@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos/style.css">
+    <title>Gerador de Senhas</title>
+</head>
+<body>
+    <div class="container">
+    <h2>Fila de Pagamento</h2>
+    <p class="info-text">Intervalo de atendimento: 10 minutos</p>
+   
+    <input type="text" id="alunoNome" placeholder="Seu nome completo" required>
+    <button onclick="agendar()">Gerar minha vez</button>
+
+    <div id="ticket">
+        <p><strong>SUA VEZ AGENDADA!</strong></p>
+        <p id="resNome"></p>
+        <p>Compareça ao guichê às:</p>
+        <div class="time-box" id="resHora"></div>
+        <p>Código: <span class="code-box" id="resCodigo"></span></p>
+        <small>Apresente este código na tesouraria.</small>
+    </div>
+</div>
+
+    <script>
+    // Configuração inicial: Horário de início do expediente
+    let horaAtual = 8;
+    let minutoAtual = 0;
+
+    function agendar() {
+        const nome = document.getElementById('alunoNome').value;
+        if (!nome) {
+            alert("Por favor, digite seu nome.");
+            return;
+        }
+
+        // Formata a hora e minuto para exibição (ex: 08:05)
+        let hDisplay = horaAtual < 10 ? "0" + horaAtual : horaAtual;
+        let mDisplay = minutoAtual < 10 ? "0" + minutoAtual : minutoAtual;
+        let horarioFormatado = hDisplay + ":" + mDisplay;
+
+        // Gera código aleatório
+        const codigo = Math.random().toString(36).substring(2, 7).toUpperCase();
+
+        // Exibe no Ticket
+        document.getElementById('resNome').innerText = nome;
+        document.getElementById('resHora').innerText = horarioFormatado;
+        document.getElementById('resCodigo').innerText = codigo;
+        document.getElementById('ticket').style.display = 'block';
+
+        // Lógica para o PRÓXIMO atendimento (+10 minutos)
+        minutoAtual += 10;
+        if (minutoAtual >= 60) {
+            minutoAtual = 0;
+            horaAtual += 1;
+        }
+    }
+</script>
+
+
+</body>
+</html>
